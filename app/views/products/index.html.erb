@@ -1,0 +1,22 @@
+<section class="store-hero">
+  <h1 class="hero-title">Curated Goods for the Thoughtful Home</h1>
+  <p class="hero-subtitle">Kitchen, pantry, and bookshelf essentials selected for quality, provenance, and everyday use.</p>
+</section>
+
+<section class="product-grid">
+  <% @products.each_with_index do |product, idx| %>
+    <article class="product-card <%= 'featured' if idx == 0 %>">
+      <a href="<%= product_path(product) %>" class="product-card-link">
+        <div class="product-image" style="<%= product_image_style(product) %>">
+          <span class="product-image-label"><%= product.category %></span>
+        </div>
+        <div class="product-card-body">
+          <span class="product-category"><%= product.category %></span>
+          <h2 class="product-card-title"><%= product.name %></h2>
+          <p class="product-card-desc"><%= truncate(product.description, length: 120) %></p>
+          <span class="product-card-price"><%= product.formatted_price %></span>
+        </div>
+      </a>
+    </article>
+  <% end %>
+</section>

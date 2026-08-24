@@ -1,0 +1,28 @@
+<article class="product-detail">
+  <div class="product-detail-layout">
+    <div class="product-detail-image" style="<%= product_image_style(@product) %>">
+      <span class="product-image-label"><%= @product.category %></span>
+    </div>
+    <div class="product-detail-info">
+      <span class="product-category"><%= @product.category %></span>
+      <h1 class="product-detail-title"><%= @product.name %></h1>
+      <p class="product-detail-price"><%= @product.formatted_price %></p>
+      <div class="product-detail-desc">
+        <p><%= @product.description %></p>
+      </div>
+
+      <%= form_tag cart_items_path, method: :post, class: "add-to-cart-form" do %>
+        <%= hidden_field_tag :product_id, @product.id %>
+        <div class="quantity-row">
+          <%= label_tag :quantity, "Qty", class: "qty-label" %>
+          <%= number_field_tag :quantity, 1, min: 1, max: 99, class: "qty-input" %>
+        </div>
+        <%= submit_tag "Add to Cart", class: "btn btn-primary" %>
+      <% end %>
+
+      <p class="back-link">
+        <%= link_to "← Back to shop", root_path %>
+      </p>
+    </div>
+  </div>
+</article>

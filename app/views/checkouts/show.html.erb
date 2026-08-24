@@ -1,0 +1,43 @@
+<section class="checkout-page">
+  <h1 class="page-title">Checkout</h1>
+
+  <div class="checkout-layout">
+    <div class="checkout-summary">
+      <h2 class="section-title">Order Summary</h2>
+      <table class="checkout-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @line_items.each do |item| %>
+            <tr>
+              <td><%= item[:product].name %></td>
+              <td><%= item[:quantity] %></td>
+              <td><%= number_to_currency(item[:line_total]) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="2">Order Total</td>
+            <td class="total-amount"><%= number_to_currency(@total) %></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="checkout-action">
+      <p class="checkout-note">
+        This is a <strong>mock checkout</strong> — no payment will be processed and no real order will be placed.
+      </p>
+      <%= button_to "Place Order", checkout_path, method: :post, class: "btn btn-primary btn-large" %>
+      <p class="checkout-back">
+        <%= link_to "← Return to cart", cart_path, class: "link-accent" %>
+      </p>
+    </div>
+  </div>
+</section>

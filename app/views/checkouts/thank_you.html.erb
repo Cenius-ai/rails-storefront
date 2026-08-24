@@ -1,0 +1,41 @@
+<section class="thank-you-page">
+  <div class="thank-you-card">
+    <h1 class="thank-you-title">Thank You!</h1>
+    <p class="thank-you-order">Order <strong><%= @order_number %></strong></p>
+    <p class="thank-you-message">
+      Your mock order has been placed. This is a demonstration store — no payment was processed and no real order was created.
+    </p>
+
+    <div class="thank-you-summary">
+      <h2 class="section-title">Your Order</h2>
+      <table class="checkout-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @line_items.each do |item| %>
+            <tr>
+              <td><%= item[:product].name %></td>
+              <td><%= item[:quantity] %></td>
+              <td><%= number_to_currency(item[:line_total]) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="2">Total</td>
+            <td class="total-amount"><%= number_to_currency(@total) %></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p class="thank-you-back">
+      <%= link_to "← Back to shop", root_path, class: "btn btn-secondary" %>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+<section class="cart-page">
+  <h1 class="page-title">Your Cart</h1>
+
+  <% if @line_items.empty? %>
+    <div class="empty-state">
+      <p class="empty-message">Your cart is empty.</p>
+      <p><%= link_to "Browse products →", root_path, class: "link-accent" %></p>
+    </div>
+  <% else %>
+    <div class="cart-table-wrap">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th class="col-product">Product</th>
+            <th class="col-price">Price</th>
+            <th class="col-qty">Qty</th>
+            <th class="col-total">Total</th>
+            <th class="col-action"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @line_items.each do |item| %>
+            <tr>
+              <td class="col-product">
+                <div class="cart-product">
+                  <div class="cart-product-thumb" style="<%= product_image_style(item[:product]) %>"></div>
+                  <span class="cart-product-name"><%= item[:product].name %></span>
+                </div>
+              </td>
+              <td class="col-price"><%= item[:product].formatted_price %></td>
+              <td class="col-qty"><%= item[:quantity] %></td>
+              <td class="col-total"><%= number_to_currency(item[:line_total]) %></td>
+              <td class="col-action">
+                <%= button_to "Remove", cart_item_path(item[:product]), method: :delete,
+                    class: "btn btn-remove", form: { data: { turbo_confirm: "Remove this item?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="cart-total-label">Total</td>
+            <td class="cart-total-amount"><%= number_to_currency(@total) %></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="cart-actions">
+      <%= link_to "← Continue shopping", root_path, class: "link-accent" %>
+      <%= link_to "Proceed to checkout →", checkout_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</section>
